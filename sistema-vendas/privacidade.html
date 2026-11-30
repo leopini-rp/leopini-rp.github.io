@@ -26,21 +26,21 @@
     <p>Esta política explica como o programa <strong>Sistema de Vendas</strong>, um aplicativo desktop para Windows, trata os dados, inclusive os acessados pelas APIs do Google.</p>
 
     <h2>1. Onde os dados ficam</h2>
-    <p>O programa guarda os dados num banco local, no computador onde está instalado. Ele funciona sem internet. Não há cadastro em site, conta nossa nem servidor nosso: o autor do programa não recebe nem consegue ver os dados.</p>
+    <p>O programa guarda os dados num banco local, no computador onde está instalado. Ele funciona sem internet. Não há cadastro em site, conta nossa nem servidor nosso: o autor do programa não recebe os dados.</p>
 
     <h2>2. Acesso à conta Google</h2>
-    <p>A conexão com o Google Drive é opcional e feita pelo administrador, que autoriza no navegador. O programa pede somente a permissão <code>https://www.googleapis.com/auth/drive.file</code>, que dá acesso apenas aos arquivos e pastas criados pelo próprio programa. Ele não lê, não altera e não apaga os demais arquivos do Drive, e não acessa e-mails, contatos ou agenda.</p>
+    <p>A conexão com o Google Drive é opcional e feita pelo administrador, que autoriza no navegador. Ela usa a permissão <code>https://www.googleapis.com/auth/drive.file</code>, que limita o acesso arquivo por arquivo. Na implementação atual, o Sistema de Vendas a utiliza para os arquivos e pastas que ele cria para suas funções. O programa não solicita acesso geral ao Drive, nem acesso a e-mails, contatos ou agenda.</p>
 
     <h2>3. O que é gravado no Drive</h2>
     <p>Tudo fica na pasta <code>Sistema de Vendas</code> do Drive da própria pessoa:</p>
     <ul>
       <li><strong>cópias de segurança</strong> do banco, um arquivo por mês, com os registros de vendas, serviços, devoluções, gastos, vales e os nomes dos profissionais cadastrados. A cópia não leva o login, as senhas nem o código de recuperação;</li>
       <li><strong>planilhas mensais</strong> geradas pelo programa;</li>
-      <li>um <strong>arquivo de texto com um código temporário</strong>, apenas quando a pessoa pede a recuperação de senha pelo Drive. O programa o apaga depois de usado, vencido ou cancelado.</li>
+      <li>um <strong>arquivo de texto com um código temporário</strong>, válido por 30 minutos, apenas quando a pessoa pede a recuperação de senha pelo Drive. Depois do uso ou da invalidação, o programa tenta remover o arquivo ao processar a operação. Sem conexão, ele pode permanecer no Drive; isso não torna válido um código vencido ou invalidado.</li>
     </ul>
 
     <h2>4. Para que os dados são usados</h2>
-    <p>Somente para as funções que a pessoa vê no programa: guardar, listar e restaurar cópias de segurança, guardar planilhas e recuperar o acesso. Os dados não são vendidos, não são compartilhados com terceiros, não são usados para publicidade, análise de perfil ou treinamento de modelos, e ninguém além da própria pessoa os lê por meio deste programa.</p>
+    <p>Os dados são usados para registrar as operações no computador e, quando autorizado, guardar e restaurar cópias de segurança, enviar planilhas e recuperar o acesso pelo Google Drive. O autor não recebe os registros do programa. Os arquivos enviados ao Google são tratados pelo serviço que a própria pessoa escolheu usar. O programa não vende os dados nem os utiliza para publicidade, análise de perfil ou treinamento de modelos. Quem consegue ver os registros depende também de quem tem autorização para usar o programa, o computador e a conta Google.</p>
 
     <h2>5. Armazenamento e segurança</h2>
     <ul>
@@ -51,18 +51,29 @@
     </ul>
 
     <h2>6. Por quanto tempo e como apagar</h2>
+    <p>No Google Drive:</p>
     <ul>
-      <li>Os arquivos no Drive permanecem até a pessoa apagá-los pelo próprio Google Drive.</li>
-      <li><strong>Desconectar</strong>, na aba Backup do programa, apaga o acesso guardado neste computador. Os arquivos continuam no Drive.</li>
+      <li><strong>cópias de segurança:</strong> há um arquivo por mês; uma nova cópia do mesmo mês substitui o conteúdo anterior. Os arquivos dos outros meses permanecem até a pessoa removê-los no Drive;</li>
+      <li><strong>planilhas mensais:</strong> quando geradas de novo, substituem as de mesmo nome. Permanecem até a pessoa removê-las;</li>
+      <li><strong>código temporário:</strong> tem validade e remoção próprias, descritas na seção 3.</li>
+    </ul>
+    <p>No computador, os dados ficam separados dos arquivos de instalação, por isso apagar o executável não basta para removê-los:</p>
+    <ul>
+      <li><strong>banco local:</strong> pasta <code>%LOCALAPPDATA%\dev.sistemavendas.app</code>;</li>
+      <li><strong>cópias e planilhas:</strong> pasta de fechamentos escolhida no programa (a padrão é <code>Sistema de Vendas\Fechamentos</code>, dentro da pasta do usuário do Windows);</li>
+      <li><strong>credenciais do Google:</strong> cofre de senhas do Windows. O botão <strong>Remover credenciais</strong>, na aba Backup, apaga as credenciais e o acesso guardado.</li>
+    </ul>
+    <p>Para excluir os registros locais, feche o programa e apague a pasta do banco e as cópias que quiser remover da pasta de fechamentos.</p>
+    <ul>
+      <li><strong>Desconectar</strong>, na aba Backup, apaga o acesso guardado neste computador. Os arquivos já enviados continuam no Drive.</li>
       <li>Para <strong>revogar a permissão</strong> do lado do Google, use <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-      <li>Os dados locais são apagados removendo os arquivos do programa no computador.</li>
     </ul>
 
     <h2>7. Uso dos dados das APIs do Google</h2>
     <p>O uso e a transferência, para qualquer outro aplicativo, das informações recebidas das APIs do Google seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado (Limited Use).</p>
 
     <h2>8. Este site</h2>
-    <p>Este site não usa cookies, formulários nem ferramentas de estatística. Ele é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, conforme a política do GitHub.</p>
+    <p>Este site não usa cookies, formulários nem ferramentas de estatística. Ele é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">declaração de privacidade do GitHub</a>.</p>
 
     <h2>9. Mudanças nesta política</h2>
     <p>Alterações são publicadas nesta página, com a nova data no topo.</p>
