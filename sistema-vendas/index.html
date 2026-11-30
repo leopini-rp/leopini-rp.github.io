@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Vendas</title>
+  <meta name="description" content="Programa desktop para Windows que registra vendas e gastos, gera relatórios e planilhas e faz cópias de segurança no computador e no Google Drive.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../favicon.svg" alt="">Sistema de Vendas</a>
+      <nav aria-label="Principal">
+        <a href="../">Projetos</a>
+        <a href="./" aria-current="page">Início</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Vendas, gastos e relatórios <span>num só lugar</span></h1>
+        <p class="lead">O Sistema de Vendas é um programa desktop para Windows, feito para um pequeno comércio. Ele registra as vendas do dia, controla gastos e vales, gera relatórios e planilhas e funciona sem internet.</p>
+        <a class="button" href="#google-drive">Como o Google Drive é usado</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>O que o programa faz</h2>
+        <ul class="cards">
+          <li class="card"><h3>Registro do dia</h3><p>Vendas, serviços, devoluções e pagamentos mistos, com os totais por forma de pagamento.</p></li>
+          <li class="card"><h3>Gastos e vales</h3><p>Despesas por mês e por categoria, e os vales retirados do caixa.</p></li>
+          <li class="card"><h3>Relatórios e planilhas</h3><p>Gráficos do mês e planilhas para o financeiro, geradas no próprio computador.</p></li>
+          <li class="card"><h3>Cópias de segurança</h3><p>Cópia local ao fechar o caixa e, se a pessoa quiser, no Google Drive dela.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Telas do programa</h2>
+        <figure>
+          <img src="img/01-home.png" width="1920" height="1032" alt="Tela inicial com os lançamentos do dia em três colunas: Tatuagem, Piercing e Vendas" loading="lazy">
+          <figcaption>Lançamentos do dia (dados fictícios)</figcaption>
+        </figure>
+        <figure>
+          <img src="img/02-adicionar-venda.png" width="1920" height="1032" alt="Formulário Adicionar venda, com produtos e formas de pagamento" loading="lazy">
+          <figcaption>Adicionar venda (dados fictícios)</figcaption>
+        </figure>
+        <figure>
+          <img src="img/03-relatorios.png" width="1920" height="1032" alt="Relatórios do mês com gráficos de faturamento e gastos" loading="lazy">
+          <figcaption>Relatórios (dados fictícios)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="google-drive">
+      <div class="wrap">
+        <h2>Por que o programa usa o Google Drive</h2>
+        <p>A conexão é <strong>opcional</strong>. Quando o administrador conecta a própria conta Google, o programa usa o Drive somente para:</p>
+        <ul>
+          <li>guardar a cópia de segurança dos dados, um arquivo por mês, e restaurá-la quando pedido;</li>
+          <li>guardar as planilhas mensais;</li>
+          <li>entregar um código temporário para recuperar a senha do programa.</li>
+        </ul>
+        <div class="note">
+          <p>O programa pede apenas a permissão <code>drive.file</code>: ele só enxerga os arquivos que ele mesmo cria. Os demais arquivos do Drive ficam inacessíveis para ele.</p>
+          <p>Os dados vão direto do computador para o Drive da própria pessoa. Não existe servidor nosso no meio. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Sistema de Vendas</span>
+      <a href="privacidade.html">Política de Privacidade</a>
+    </div>
+  </footer>
+</body>
+</html>
